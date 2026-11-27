@@ -15,7 +15,14 @@
   .hero .lead { font-size: clamp(18px, 2vw, 21px); line-height: 1.5; max-width: 48ch; margin: 0 0 36px 0; color: var(--body); }
   .problem { background: var(--surface); border-block: 1px solid var(--hairline); padding: 112px 0; }
   .problem p { font-size: clamp(19px, 2.2vw, 24px); line-height: 1.45; max-width: 42ch; margin-top: 30px; color: var(--soft); }
+  .problem p.at-cost { font-size: clamp(17px, 1.9vw, 20px); color: var(--ink); font-weight: 500; margin-top: 22px; }
   .section { padding: 112px 0; }
+  .who-uses { border-top: 1px solid var(--hairline); padding: 72px 0; }
+  .who-uses h2 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 32px; }
+  .logo-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 36px 72px; }
+  .logo-item { display: flex; flex-direction: column; gap: 8px; }
+  .logo-item img { height: 28px; width: auto; max-width: 230px; object-fit: contain; filter: grayscale(100%) contrast(0.9) opacity(0.68); mix-blend-mode: screen; display: block; }
+  .logo-sub { font-family: var(--sans); font-size: 14px; color: var(--soft); }
   .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 64px; }
   .intro p { max-width: 40ch; justify-self: end; }
   .move { display: grid; grid-template-columns: 2fr 3fr; gap: 48px; padding: 44px 0; }
@@ -33,7 +40,7 @@
   .clip:hover .arrow { border-color: var(--accent); color: var(--accent); background: rgba(229, 169, 59, 0.08); }
   .clip .meta { color: var(--ash); margin-bottom: 14px; }
   .clip h3 { font-weight: 600; letter-spacing: -0.015em; font-size: clamp(24px, 2.8vw, 34px); line-height: 1.2; margin-bottom: 12px; transition: color 0.15s ease; color: var(--ink); }
-  .clip p { max-width: 56ch; color: var(--muted); }
+  .clip p { max-width: 56ch; color: var(--soft); }
   .arrow { width: 52px; height: 52px; border-radius: var(--r-full); border: 1px solid var(--edge); display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--ink); font-size: 20px; transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease; }
   .about { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; }
   .about p { margin-bottom: 18px; max-width: 56ch; }
@@ -88,10 +95,26 @@
     <div class="wrap">
       <h2 id="problem-h">Non-profits and social enterprises are priced out.</h2>
       <p>They hold refugee records, dissident communications and donor networks. Yet they are left with consumer antivirus against advanced adversary campaigns.</p>
+      <p class="at-cost">We support qualified non-profits and social enterprises at cost — zero licensing markup, zero seat fees, full-grade defense.</p>
     </div>
   </section>
 
-  <section class="section" id="architecture" aria-labelledby="arch-h">
+  <section class="section" id="evidence" aria-labelledby="ev-h">
+    <div class="wrap dossier">
+      <div class="copy">
+        <h2 id="ev-h">Why attackers target NGOs.</h2>
+        <p>From the Red Cross refugee-records breach to ransomware freezing aid across 136 countries: real evidence of why the third sector is under direct attack.</p>
+        <a class="btn btn-light" href="ngo-threats.html">Read the dossier</a>
+      </div>
+      <ul class="ruled facts">
+        <li><b>515k+</b><span>people's records exposed in the ICRC breach</span></li>
+        <li><b>136</b><span>countries where one ransomware outage froze aid</span></li>
+        <li><b>0-click</b><span>spyware used against civil-society defenders</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="architecture" aria-labelledby="arch-h" style="padding-top:0">
     <div class="wrap">
       <div class="intro">
         <h2 id="arch-h">Built for teams without dedicated security staff.</h2>
@@ -114,18 +137,18 @@
     </div>
   </section>
 
-  <section class="section" id="evidence" aria-labelledby="ev-h" style="padding-top:0">
-    <div class="wrap dossier">
-      <div class="copy">
-        <h2 id="ev-h">Why attackers target NGOs.</h2>
-        <p>From the Red Cross refugee-records breach to ransomware freezing aid across 136 countries: real evidence of why the third sector is under direct attack.</p>
-        <a class="btn btn-light" href="ngo-threats.html">Read the dossier</a>
+  <section class="who-uses" id="who-uses" aria-labelledby="who-uses-h">
+    <div class="wrap">
+      <h2 id="who-uses-h">Who uses it</h2>
+      <div class="logo-row">
+        <div class="logo-item">
+          <img src="img/st-engineering-inverse.png" alt="ST Engineering Ltd" width="176" height="28" loading="lazy" />
+          <span class="logo-sub">Group Engineering Center Cyber</span>
+        </div>
+        <div class="logo-item">
+          <img src="img/neurai-wordmark.png" alt="Neurai Labs" width="112" height="28" loading="lazy" />
+        </div>
       </div>
-      <ul class="ruled facts">
-        <li><b>515k+</b><span>people's records exposed in the ICRC breach</span></li>
-        <li><b>136</b><span>countries where one ransomware outage froze aid</span></li>
-        <li><b>0-click</b><span>spyware used against civil-society defenders</span></li>
-      </ul>
     </div>
   </section>
 
@@ -182,6 +205,7 @@
         <p>Twenty years in endpoint security, government authentication federations and CSOC management, now poured into one end-to-end system.</p>
         <p>I designed and built CyberSniper from the ground up: an agentic cyber deception platform that runs on infrastructure you own.</p>
         <p>Deception changes the economics of defense. Real users never touch a decoy, so when something does, it is an attack, not a maybe. No flood of alerts to triage, no guessing. Intruders spend their effort in the wrong places while the real assets stay out of reach. AI agents then do the investigating that normally needs a full SOC, so a small team gets clear verdicts instead of a backlog.</p>
+        <p>CyberSniper protects my own lab network every day, so I have a direct stake in its reliability — every false alarm or blind spot hits my own machines first.</p>
         <div class="actions"><a class="btn btn-outline" href="about.html">More about the architect</a></div>
       </div>
     </div>
